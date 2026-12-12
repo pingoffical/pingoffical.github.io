@@ -1,0 +1,4 @@
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('push',e=>{let p={};try{p=e.data.json()}catch{};e.waitUntil(Promise.all([self.registration.showNotification(p.title||'Ping',{body:p.body||'Neue Nachricht',tag:'ping-'+(p.peer||'new'),data:{peer:p.peer},vibrate:[150,80,150]}),Promise.resolve().then(()=>self.navigator.setAppBadge?.(p.count||1)).catch(()=>{})]));});
+self.addEventListener('notificationclick',e=>{e.notification.close();const url=new URL('./',self.registration.scope);if(e.notification.data?.peer)url.searchParams.set('chat',e.notification.data.peer);e.waitUntil((async()=>{const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});const c=clients.find(x=>x.url.startsWith(self.registration.scope));if(c){await c.navigate(url.href);return c.focus()}return self.clients.openWindow(url.href)})());});
