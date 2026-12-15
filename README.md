@@ -1,0 +1,2 @@
+# PING Sport Beta 0.1
+Phase 1: standalone responsive PWA shell, German/English, local theme settings and navigation. No authentication, backend, official statistics or training tracking yet. The previous messenger source is preserved in backup/ping-messenger-2026-12-15. No Supabase data was deleted. Logo is a provisional SVG recreation, not the original rendered artwork. Existing messenger push subscriptions may require separate cleanup. Serve over HTTPS for offline support. Test navigation, theme, language and offline reload on target devices before release.
