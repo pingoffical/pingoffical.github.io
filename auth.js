@@ -1,5 +1,5 @@
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm';
-const db=createClient('https://xboziqtqxezjfdizhdwf.supabase.co','sb_publishable_W4uvhkti6iNIyjvsktmg_A_XOsj3_qg',{auth:{storageKey:'ping-sport-auth-v1'}});let session=null,recovery=false;
+export const db=createClient('https://xboziqtqxezjfdizhdwf.supabase.co','sb_publishable_W4uvhkti6iNIyjvsktmg_A_XOsj3_qg',{auth:{storageKey:'ping-sport-auth-v1'}});let session=null,recovery=false;
 const root=document.getElementById('account');const tr=(de,en)=>document.documentElement.lang==='en'?en:de;
 function make(tag,text,parent=root){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
 function field(form,label,type,autocomplete){const l=make('label',label,form),i=make('input','',l);i.type=type;i.required=true;i.autocomplete=autocomplete;return i}
